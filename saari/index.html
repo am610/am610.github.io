@@ -244,6 +244,12 @@
     display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
   }
   .plate-bar strong { color: var(--ink); }
+  .orbit-simulation { margin-top: 24px; }
+  .orbit-simulation summary { cursor: pointer; padding: 16px; color: var(--ink); }
+  .orbit-simulation iframe { display: block; width: 100%; height: 820px; border: 0; }
+  @media (max-width: 640px) {
+    .orbit-simulation iframe { height: 740px; }
+  }
 
   /* Archival Saari Card */
   .saari-card {
@@ -429,6 +435,14 @@
         <a href="animations/saari_equal_mass.html">Open Full Animation Player →</a>
       </div>
     </div>
+
+    <details class="cinema-plate orbit-simulation">
+      <summary><strong>Interactive simulation</strong> · From two bodies to Saari’s question</summary>
+      <iframe src="animations/saari-orbit-animation.html" title="Interactive simulation of two, three, and four bodies" loading="lazy"></iframe>
+      <div class="plate-bar">
+        <a href="animations/saari-orbit-animation.html">Open the simulation on its own →</a>
+      </div>
+    </details>
 
     <div class="telemetry-grid">
       <div class="tele-card">
