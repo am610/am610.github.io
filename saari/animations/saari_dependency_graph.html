@@ -34,7 +34,15 @@
     color: #ffd093; font-weight: 600; margin-bottom: 4px;
   }
   .sub { font-size: 11px; color: #a79ec0; line-height: 1.45; }
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .controls {
+    position: fixed; bottom: 16px; right: 18px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px; width: min(258px, calc(100vw - 36px)); padding: 6px;
+  }
+  .controls button { padding: 4px 5px; }
+  @media (max-width: 720px) {
+    #hud-bottom { bottom: 105px; max-width: calc(100vw - 36px); }
+  }
   button {
     background: rgba(255, 153, 63, 0.14);
     border: 1px solid rgba(255, 174, 86, 0.35);
