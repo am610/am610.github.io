@@ -152,6 +152,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   .card,.status,.card .tag,.tiers i,.tierkey em{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   footer{margin-top:10px;padding:6px 0 0;font-size:8pt;line-height:11pt}
 }
+.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){.cards.c3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -310,7 +312,20 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 
 <p>Four stars can orbit one another, and four spacecraft can fly in formation. Both examples make the distinction between size and shape easy to picture. A group can stay just as spread out while the distances between individual members change. The paper asks when gravity alone can sustain exactly that balance, under the assumptions of the planar problem.</p>
 
-<p>NASA’s four spacecraft MMS mission makes the geometry tangible. Its spacecraft fly in a tetrahedron so they can measure the space environment at four points. This is an example of why relative distances matter in practice. The mission uses three dimensional formations and lies outside the assumptions of the theorem.</p>
+<div class="cards c3">
+  <div class="card">
+    <h3>Spacecraft formations</h3>
+    <p>NASA’s four MMS spacecraft fly in a tetrahedron to measure the space environment at four points. Their formation shows why the distances between spacecraft matter. The mission operates in three dimensions, outside the scope of the planar theorem.</p>
+  </div>
+  <div class="card">
+    <h3>Quadruple stars and Saturn’s moons</h3>
+    <p>Quadruple stars and Saturn’s system of Tethys, Telesto and Calypso give real examples of groups shaped by gravity. The paper’s result concerns an idealised system of four equal masses in a plane.</p>
+  </div>
+  <div class="card">
+    <h3>Math others can check</h3>
+    <p>Readers can trace the argument through the proof map and run the symbolic and numerical checks themselves. <a href="#verify">See how to check the proof</a>.</p>
+  </div>
+</div>
 
 <h2 id="verify">How to check the proof</h2>
 
