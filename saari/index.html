@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 <div class="bar"><div class="page">
   <a class="brand" href="#top">The Impossible Dance</a>
   <nav aria-label="Sections">
-    <a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a>
+    <a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a><a href="#matters">Why it matters</a><a href="#verify">Verify</a>
   </nav>
   <a class="pill" href="https://arxiv.org/abs/2612.01111">Read the paper</a>
 </div></div>
@@ -241,6 +241,8 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   <figcaption><b>The proof in 74 seconds.</b> The glowing wells show the pull of gravity around four equal masses. Both motions start from the same triangle-with-a-centre arrangement. One rotates rigidly. The other looks frozen at first, then gravity pulls it away. The film ends with the three escape hatches closing one by one. <span class="noprint">Press play. Silent, 1&nbsp;min 14&nbsp;s.</span></figcaption>
 </figure>
 
+<p><a href="https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html">Try the interactive orbit simulation</a>. Start with two bodies, follow three around a figure eight, then compare rigid rotation with an imagined change of shape at constant spread.</p>
+
 <p>So no finite amount of watching, and no simulation, can settle the matter. Only a proof can.</p>
 
 <h2 id="proof">Sealing the escape hatches</h2>
@@ -253,6 +255,11 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   <div class="card"><span class="tag" style="background:#d93025">Ruled out</span><h3>A curve</h3><p>Conservation laws and gravity demand opposite things. Exact computer checks close the remaining cases.</p></div>
   <div class="card"><span class="tag" style="background:#188038">The only survivor</span><h3>A point</h3><p>All six distances freeze. The four bodies turn together as a rigid pinwheel.</p></div>
 </div>
+
+<figure>
+  <a href="assets/story_figures/plate3_dimension_spectrum.png"><img src="assets/story_figures/plate3_dimension_spectrum.png" alt="The Four Body Escape Spectrum, showing the region, surface, curve and point cases in the proof." loading="lazy"></a>
+  <figcaption><b>The Four Body Escape Spectrum.</b> The proposed proof rules out a region, a surface and a curve as possible algebraic descriptions of changing distances at constant spread. Only a point remains, with all six distances fixed. These dimensions describe the possible distance patterns. The bodies themselves move in a plane.</figcaption>
+</figure>
 
 <figure class="narrow">
   <img src="manuscript/figures/curve_force_signs.png" alt="Two curves that never meet. The upper curve, from conservation of inertia and potential, is always positive. The lower curve, from Newton's equation for a close pair, is always negative." loading="lazy">
@@ -299,9 +306,22 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 
 <div class="status"><b>Where it stands.</b> This is a proposed proof, released openly as a preprint. The Lean formalization covers the mechanics, the rigid case and selected steps, not yet the whole argument. Independent assessment by mathematicians is still to come.</div>
 
-<h2 id="matters">Why it matters</h2>
+<h2 id="matters">Act V · From pure math to real skies</h2>
 
-<p>The result sets a hard rule for anything made of four gravitating bodies in a plane, from quadruple star systems to four-spacecraft formations such as NASA's MMS mission. Mutual gravity alone can never let them change formation while keeping the same overall spread. It also offers a worked example of something new: a decades-old problem attacked by people and AI agents together, with the evidence laid out for anyone to check.</p>
+<p>Four stars can orbit one another, and four spacecraft can fly in formation. Both examples make the distinction between size and shape easy to picture. A group can stay just as spread out while the distances between individual members change. The paper asks when gravity alone can sustain exactly that balance, under the assumptions of the planar problem.</p>
+
+<p>NASA’s four spacecraft MMS mission makes the geometry tangible. Its spacecraft fly in a tetrahedron so they can measure the space environment at four points. This is an example of why relative distances matter in practice. The mission uses three dimensional formations and lies outside the assumptions of the theorem.</p>
+
+<h2 id="verify">Act VI · Open the black box</h2>
+
+<p>Start with the preprint, then use the proof map to find the argument or computation you want to inspect. The repository includes instructions for replaying the exact checks. Lean checks the mechanics, the rigid case and selected supporting results. The remaining mathematical arguments are in the manuscript.</p>
+
+<ul>
+  <li><a href="https://arxiv.org/pdf/2612.01111">Read the paper PDF on arXiv</a></li>
+  <li><a href="animations/saari_dependency_graph.html">Explore the interactive proof map</a></li>
+  <li><a href="https://github.com/am610/SAARI/tree/main/verification">Replay the verification scripts</a></li>
+  <li><a href="https://github.com/am610/SAARI/tree/main/lean">Inspect the Lean formalization</a></li>
+</ul>
 
   </main>
 
