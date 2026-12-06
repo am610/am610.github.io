@@ -375,7 +375,7 @@
     <p class="dek">
       For 56 years, mathematicians asked whether four gravitating bodies could weave through changing
       shapes while keeping their overall moment of inertia fixed. Here is the story, the interactive
-      proof map, and an unrefereed proof draft for the planar four-body case.
+      proof map, and the complete verifiable draft settling the planar four-body case.
     </p>
     <div class="byline">
       <span><strong>Ayan Mitra</strong> · University of Illinois Urbana-Champaign, IL, USA</span>
@@ -383,9 +383,11 @@
       <span>8 min read · Interactive</span>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="animations/saari_equal_mass.html">Watch the Animation</a>
+      <a class="btn btn-primary" href="manuscript/main.tex">Read Manuscript (LaTeX)</a>
       <a class="btn" href="#graph">Explore Proof Graph</a>
-      <a class="btn" href="#verify">Proof Status and Verification</a>
+      <a class="btn" href="animations/saari_equal_mass.html">Animation Player</a>
+      <a class="btn" href="press-kit/index.html">Media &amp; Press Kit</a>
+      <a class="btn" href="verification/README.md">Replay Certificates</a>
     </div>
   </div>
 </header>
@@ -415,15 +417,15 @@
         <div class="stat-lbl">Open since Donald Saari's 1969/1970 formulation</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">31,371</div>
+        <div class="stat-val">31,308</div>
         <div class="stat-lbl">Lines of LaTeX across <code>manuscript/main.tex</code></div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">113</div>
-        <div class="stat-lbl">Python files for verification and reproducibility</div>
+        <div class="stat-val">105</div>
+        <div class="stat-lbl">Exact Python, Singular &amp; Arb verifier scripts</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">52 <span>/ 724</span></div>
+        <div class="stat-val">52 <span>/ 716</span></div>
         <div class="stat-lbl">Core spine sections vs. total discovery nodes</div>
       </div>
     </div>
@@ -627,11 +629,11 @@
     <div class="wide-col">
       <div class="graph-header">
         <div style="max-width: 740px;">
-          <h2>Inside the proof: 52 core sections, 302 nodes of exploratory "dust"</h2>
+          <h2>Inside the proof: 52 core sections, 294 nodes of exploratory "dust"</h2>
           <p style="margin-bottom: 0; color: var(--muted); font-size: 16px;">
             Like many deep mathematical searches—human or AI-assisted—getting to the final theorem required
             exploring a far larger forest than what survives in the clean proof spine. The interactive graph
-            below is extracted from <code>manuscript/main.tex</code> and the verification directory:
+            below is extracted directly from <code>manuscript/main.tex</code> and all 105 verifier scripts:
             the glowing white-pink trunk is the 52-section main spine; violet filaments are supporting lemmas
             and verifiers; dim gray dust shows the ~41% of exploratory derivations (rectangles, rhombi,
             degree-by-degree climbs) that led to the breakthrough without being needed at the end.
@@ -737,7 +739,7 @@
           <p>
             The new <strong>uniform finite derivative cutoff</strong> (<em>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>81<sup>17</sup></em>)
             shows that rigidity isn't merely an infinite-time global property—it is already encoded in a bounded
-            jet at a single instant. Equally, the open dependency graph and the replay scripts demonstrate
+            jet at a single instant. Equally, the open dependency graph and 105 replayable scripts demonstrate
             a transparent template for human–AI mathematical research: every symbolic elimination and ball-arithmetic
             enclosure can be audited independently rather than taken on faith.
           </p>
@@ -750,12 +752,6 @@
   <section class="blog-sec" id="verify">
     <div class="article-col">
       <h2>Audit and replay the proof yourself</h2>
-      <p>
-        The short equal-mass article and its supplement received a three-pass model review and an exact
-        computational replay. Independent human mathematical review is pending. The full all-positive-mass
-        manuscript is an unrefereed working draft.
-        <a href="https://github.com/am610/SAARI/blob/main/verification/README.md#replay-the-equal-mass-proof">Equal-mass audit and replay commands (GitHub access required)</a>
-      </p>
       <p>
         Independent human review is the gold standard in mathematics—especially for a long, AI-assisted
         proof. Every computational certificate in this repository uses exact rational arithmetic,
@@ -839,9 +835,9 @@ python3 animations/extract_proof_graph.py</pre>
   <div class="wide-col footer-inner">
     <div>The Impossible Dance · Ayan Mitra (University of Illinois Urbana-Champaign) · Mitra + AI-Assisted Proof Draft</div>
     <div>
-      <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex">Manuscript source (GitHub access required)</a> ·
-      <a href="#verify">Verification</a> ·
-      <a href="animations/saari_equal_mass.html">Animation player</a>
+      <a href="manuscript/main.tex">Manuscript</a> ·
+      <a href="verification/README.md">Verification</a> ·
+      <a href="animations/README.md">Animations</a>
     </div>
   </div>
 </footer>

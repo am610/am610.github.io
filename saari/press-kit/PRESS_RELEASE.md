@@ -1,9 +1,9 @@
 # FOR IMMEDIATE RELEASE
 
 **Media Contacts:**
-- **Dr. Ayan Mitra** · Lead Author · CAPS & NCSA, University of Illinois Urbana-Champaign · `ayan@illinois.edu`
+- **Dr. Ayan Mitra** · Lead Author · NSF/DOE Rubin LSST DESC Pipeline Scientist & CAPS Fellow, NCSA, University of Illinois Urbana-Champaign · `ayan@illinois.edu`
 - **Dr. Phuong M. Cao** · Collaborating Research Scientist (Formal Verification & HPC) · NCSA, University of Illinois Urbana-Champaign · `pcao3@illinois.edu`
-- **Press Kit & Multimedia:** <https://am610.github.io/saari/press-kit/> · <https://github.com/am610/SAARI>
+- **Press Kit & Multimedia:** <https://saariproject.web.illinois.edu/press-kit/> · <https://github.com/am610/SAARI>
 
 ---
 
@@ -27,7 +27,7 @@ The puzzle gained dramatic urgency in 2000 when mathematicians Alain Chenciner a
 
 Between 2004 and 2008, Christopher McCord and **Richard Moeckel** closed the door for **three bodies** of any positive masses, using computer-assisted algebraic geometry. Yet for the next two decades, **four bodies stood as a formidable wall**. Moving from three bodies to four doubles the number of mutual distances from three to six, replacing a single triangle with an intricate web of six coupled inverse-square forces constrained by a cubic Cayley–Menger determinant.
 
-“With three bodies, three mutual distances determine one triangle,” said **Dr. Ayan Mitra**, CAPS Fellow at NCSA and Pipeline Scientist for the Vera C. Rubin Observatory LSST Dark Energy Science Collaboration. “With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three. You can even configure four unequal masses so that the first *thirteen* time derivatives of their moment of inertia all vanish at once—looking frozen to remarkably high precision—before Newton’s law finally tears the constant-size illusion apart at the fourteenth derivative.”
+“With three bodies, three mutual distances determine one triangle,” said **Dr. Ayan Mitra**, NSF/DOE Vera C. Rubin Observatory LSST Dark Energy Science Collaboration Pipeline Scientist and CAPS Fellow at NCSA. “With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three. You can even configure four unequal masses so that the first *thirteen* time derivatives of their moment of inertia all vanish at once—looking frozen to remarkably high precision—before Newton’s law finally tears the constant-size illusion apart at the fourteenth derivative.”
 
 ---
 
@@ -43,7 +43,7 @@ Between 2004 and 2008, Christopher McCord and **Richard Moeckel** closed the doo
    To confront the legitimate skepticism surrounding long, AI-assisted mathematical manuscripts, the team engineered an open, multi-layered verification architecture on high-performance computing infrastructure at NCSA:
    - **112 Replayable Symbolic & Interval Certificates (`20,187` lines of code, `61/61` automated unit tests):** Every computational elimination uses exact rational arithmetic over number fields ($\mathbb{Q}$, $\mathbb{Q}(i)$, $\mathbb{Q}(\varphi)$, and a degree-12 central-triangle extension $\mathbb{Q}[A]/(P)$ reconstructed across 123 primes to 7,258 Chinese-remainder bits), Singular standard bases, or outward-rounded 160-to-1,024-bit FLINT/Arb ball arithmetic—never uncertified floating-point approximations.
    - **Interactive 736-Node Proof Map:** A live browser visualization exposes both the 56-section logical trunk and the ~40% of exploratory dead ends traversed during discovery, enabling referees to inspect exact line-by-line dependencies.
-   - **2,881-Line `0 sorry` Lean 4 Formalization:** Built against Mathlib (`v4.33.1`) with zero placeholders and zero custom axioms, the Lean 4 library unconditionally machine-checks the equivalence of the $\mathbb{R}^2$ and $\mathbb{C}$ problem statements, center-of-mass conservation laws, Sundman’s inequality, the sharp lower bound $K = I U^2 \ge 54$, **complete $d = 0$ mutual-distance rigidity for all $n \ge 2$ bodies**, key $d = 1, 2, 3$ algebraic and symplectic obstructions (including Hodge/connected-pairing mass forcing $m_1 = m_2 = m_3 = m_4$ and the equal-mass $d = 1$ fourth-order force sign contradiction), and the conditional top-level dimension-stratified proof spine.
+   - **2,881-Line `0 sorry` Lean 4 Formalization:** Built against Mathlib (`v4.33.1`) with zero placeholders and zero custom axioms, the Lean 4 library unconditionally machine-checks the equivalence of the $\mathbb{R}^2$ and $\mathbb{C}$ problem statements, center-of-mass conservation laws, Sundman’s inequality, the lower bound $K = I U^2 \ge 54$ for four unit masses with $G=1$, **complete $d = 0$ mutual-distance rigidity for all $n \ge 2$ bodies**, key $d = 1, 2, 3$ algebraic and symplectic obstructions (including Hodge/connected-pairing mass forcing $m_1 = m_2 = m_3 = m_4$ and the equal-mass $d = 1$ fourth-order force sign contradiction), and the conditional top-level dimension-stratified proof spine.
 
 “AI agents can explore vast algebraic landscapes far faster than a human working alone, right alongside the risk of subtle translation bugs between prose and calculation,” said **Dr. Phuong M. Cao**, Research Scientist at NCSA specializing in formal verification and dependable supercomputing. “Our goal was a *glass-box* standard: pair every computational bottleneck with deterministic characteristic-zero computer algebra, rigorous interval enclosures, and kernel-checked Lean 4 theorems so any mathematician in the world can audit and replay the evidence on their own machine.”
 
@@ -62,8 +62,8 @@ While rooted in pure celestial mechanics, the theorem and its high-order Taylor/
 In keeping with open mathematical standards, *The Impossible Dance* is released as an **open-source working preprint** prior to formal journal peer review. All LaTeX manuscripts, 112 Python/Singular/Arb verification scripts, Singular audit logs, Lean 4 formalization files, 1080p scientific animations, and interactive dependency maps are publicly available today:
 
 - **Repository:** <https://github.com/am610/SAARI>
-- **Project Feature & Visuals:** <https://am610.github.io/saari/>
-- **Press Kit Downloads:** <https://am610.github.io/saari/press-kit/>
+- **Project Feature & Visuals:** <https://saariproject.web.illinois.edu/>
+- **Press Kit Downloads:** <https://saariproject.web.illinois.edu/press-kit/>
 
 *Mathematical scope note:* The release addresses the **unrestricted planar ($\mathbb{R}^2$) Newtonian four-body problem** for all strictly positive masses ($m_i > 0$). The spatial three-dimensional ($\mathbb{R}^3$) four-body constant-scalar-inertia conjecture and the $N \ge 5$ positive-mass conjecture remain open problems.
 

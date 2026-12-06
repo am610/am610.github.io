@@ -6,20 +6,20 @@
 
 ## Dr. Ayan Mitra
 **Lead Author & Principal Researcher**
-*CAPS Fellow & LSST DESC Pipeline Scientist · Center for Astrophysical Surveys (CAPS) & National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign*
+*NSF/DOE Rubin LSST DESC Pipeline Scientist & CAPS Fellow · National Center for Supercomputing Applications (NCSA) & Center for Astrophysical Surveys (CAPS), University of Illinois Urbana-Champaign*
 
 - **Email:** `ayan@illinois.edu`
 - **Website:** <https://ayanmitra.com/>
 - **GitHub:** <https://github.com/am610>
 - **Portraits in Press Kit:**
-  - Primary vertical portrait: [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) (`1571 × 2795` px JPEG, 169 KB)
+  - Primary portrait: [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) (`2048 × 1536` px JPEG, 208 KB)
   - Alternate NCSA CAPS portrait: [`photos/ayan_mitra_ncsa_caps.jpg`](photos/ayan_mitra_ncsa_caps.jpg) (`1000 × 1500` px JPEG, 88 KB)
 
 ### Short Bio (55 words)
-**Dr. Ayan Mitra** is a CAPS Fellow at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign and a Pipeline Scientist (Builder) for the Vera C. Rubin Observatory LSST Dark Energy Science Collaboration. His research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.
+**Dr. Ayan Mitra** is an NSF/DOE Vera C. Rubin Observatory LSST Dark Energy Science Collaboration (LSST DESC) Pipeline Scientist (Builder) and CAPS Fellow at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. His research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.
 
 ### Full Biography (185 words)
-**Dr. Ayan Mitra** is an astrophysicist, computational scientist, and CAPS Fellow at the Center for Astrophysical Surveys (CAPS) within the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He serves as a Pipeline Scientist and recognized Builder for the Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC), where he develops reproducible high-performance computing workflows for Type Ia supernova cosmology, photometric classification, gravitational lensing, and Bayesian uncertainty quantification.
+**Dr. Ayan Mitra** is an astrophysicist and computational scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he is a Pipeline Scientist and recognized Builder for the NSF and DOE Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for Astrophysical Surveys (CAPS). He develops reproducible high-performance computing workflows for Type Ia supernova cosmology, photometric classification, gravitational lensing, and Bayesian uncertainty quantification.
 
 Dr. Mitra earned his B.Sc. (Hons) in Physics from St. Xavier’s College, University of Calcutta (2011), his M.Sc. from the University of Sussex, U.K. (2013), and his Ph.D. in Physics/Cosmology from Université Paris-Saclay (in cooperation with Sorbonne University / UPMC, Paris, 2016). Prior to joining UIUC and NCSA, he held postdoctoral appointments at the Inter-University Centre for Astronomy and Astrophysics (IUCAA, India, as a Rubin Postdoctoral Fellow), Nazarbayev University, and the Indian Statistical Institute. In 2026, he received support from Anthropic’s AI for Science program and serves as Principal Investigator on an NSF ACCESS Explore allocation on NCSA’s DeltaAI supercomputer.
 
@@ -31,15 +31,16 @@ Dr. Mitra earned his B.Sc. (Hons) in Physics from St. Xavier’s College, Univer
 
 - **Email:** `pcao3@illinois.edu`
 - **Website:** <https://pcao3.web.engr.illinois.edu/>
+- **Lab:** [Cyber-physical Assurance & Operations (CAO)](https://www.linkedin.com/company/cyber-physical-assurance-operations)
 - **ORCID:** <https://orcid.org/0000-0001-6028-0583>
 - **Portrait in Press Kit:**
   - Studio headshot: [`photos/phuong_cao.jpg`](photos/phuong_cao.jpg) (`1826 × 1826` px JPEG, 717 KB)
 
 ### Short Bio (60 words)
-**Dr. Phuong M. Cao** is a Computer Scientist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, Deputy Executive Director of the Joint Laboratory for Extreme Scale Computing (JLESC), and an NSF Trusted CI Fellow. He specializes in formal verification, dependable supercomputing, GPU resilience, AI for Science, and AI security.
+**Dr. Phuong M. Cao** is a Computer Scientist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the Cyber-physical Assurance & Operations (CAO) lab, Deputy Executive Director of the Joint Laboratory for Extreme Scale Computing (JLESC), and an NSF Trusted CI Fellow. He specializes in formal verification, dependable supercomputing, GPU resilience, AI for Science, and AI security.
 
 ### Full Biography (180 words)
-**Dr. Phuong M. Cao** (`Phuong Minh Cao`) is a Computer Scientist, Principal Investigator, and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He also serves as Deputy Executive Director of the international Joint Laboratory for Extreme Scale Computing (JLESC) and is an NSF Trusted CI Fellow.
+**Dr. Phuong M. Cao** (`Phuong Minh Cao`) is a Computer Scientist, Principal Investigator, and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the Cyber-physical Assurance & Operations (CAO) lab. He is also Deputy Executive Director of the international Joint Laboratory for Extreme Scale Computing (JLESC) and an NSF Trusted CI Fellow.
 
 Dr. Cao earned his Ph.D. in Electrical and Computer Engineering (with graduate training in Computer Science) from the University of Illinois Urbana-Champaign in 2020. His research bridges formal verification, dependable high-performance computing (HPC), GPU fault resilience, AI security, post-quantum cryptography, and trustworthy AI workflows for scientific discovery. On *The Impossible Dance*, Dr. Cao collaborated on rigorous computational auditing, high-precision characteristic-zero and ball-arithmetic certificate validation on NCSA computing systems, and the machine-checked Lean 4 formalization of the mechanical core, $d = 0$ mutual-distance rigidity theorem, algebraic obstructions, and dimension-stratified proof spine.
 
