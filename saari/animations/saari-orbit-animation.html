@@ -1,104 +1,26 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From two bodies to Saari’s question</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b111c;color:#f3f6fb;font:17px/1.55 system-ui,sans-serif}main{width:min(900px,94%);margin:2rem auto}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.06;margin:.4em 0}h2{margin:.5em 0}.controls{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;color:inherit;background:#19273a;border:1px solid #516880;border-radius:.5rem;padding:.45rem .8rem;cursor:pointer}button[aria-pressed=true]{background:#b9e6ff;color:#101c2a}canvas{display:block;width:100%;height:auto;background:#101a28;border:1px solid #314258;border-radius:1rem;margin:1rem 0}.detail{min-height:5.4em}output{color:#aee3ff}
-</style>
-<main>
-<h1>From two bodies to Saari’s question</h1>
-<div class="controls" id="scenes" aria-label="Scenes"></div>
-<canvas id="orbit" width="900" height="450" role="img" aria-label="Animated positions of stars"></canvas>
-<div class="controls"><button id="play">Pause</button><button id="next">Next scene</button></div>
-<h2 id="heading"></h2>
-<p class="detail" id="detail"></p>
-<output id="spread"></output>
-</main>
-<script>
-const scenes = [
-  {title:'Two bodies', text:'Two equal stars can circle their common center. For two bodies, Newton’s equations give a general description of their motion. This is the circular case.'},
-  {title:'Three bodies', text:'Here is the famous figure eight, a special orbit in which three equal bodies follow the same path. Many other starting positions produce very different motions.'},
-  {title:'Four bodies', text:'Four equal stars at the corners of a square can rotate together. All six distances between the stars stay fixed, so their overall spread stays fixed too.'},
-  {title:'Saari’s question', text:'In this imagined motion, two stars move inward as the other two move outward. The spread stays exactly constant and the shape changes. The Saari manuscript argues that Newtonian gravity cannot sustain this combination for four equal masses moving in a plane without collisions.'}
-];
-const canvas = document.querySelector('#orbit'), ctx = canvas.getContext('2d');
-const heading = document.querySelector('#heading'), detail = document.querySelector('#detail');
-const spread = document.querySelector('#spread'), play = document.querySelector('#play');
-const colors = ['#78dcff','#ffc878','#d8b2ff','#9cf0b1'];
-const period = 6.32591398, steps = 2400, dt = period / steps;
-let state = [-.97000436,.24308753,.97000436,-.24308753,0,0,
-             .466203685,.43236573,.466203685,.43236573,-.93240737,-.86473146];
-function derivative(s) {
-  const d = [...s.slice(6),0,0,0,0,0,0];
-  for(let i=0;i<6;i+=2) for(let j=i+2;j<6;j+=2) {
-    const x=s[j]-s[i], y=s[j+1]-s[i+1], r3=Math.hypot(x,y)**3;
-    d[i+6]+=x/r3; d[i+7]+=y/r3; d[j+6]-=x/r3; d[j+7]-=y/r3;
-  }
-  return d;
-}
-const figure = [];
-const offset = (s,k,h) => s.map((v,i)=>v+h*k[i]);
-for(let i=0;i<steps;i++) {
-  figure.push([0,2,4].map(j=>state.slice(j,j+2)));
-  const a=derivative(state), b=derivative(offset(state,a,dt/2));
-  const c=derivative(offset(state,b,dt/2)), d=derivative(offset(state,c,dt));
-  state=state.map((v,j)=>v+dt*(a[j]+2*b[j]+2*c[j]+d[j])/6);
-}
-const wheel = (n,angle) => Array.from({length:n},(_,i)=>{
-  const a=angle+i*2*Math.PI/n; return [Math.cos(a),Math.sin(a)];
-});
-function positions(scene,t) {
-  if(scene===0) return wheel(2,t);
-  if(scene===1) return figure[Math.floor(t*360)%steps];
-  if(scene===2) return wheel(4,t);
-  const a=.48*Math.sin(t), x=Math.sqrt(1+a), y=Math.sqrt(1-a);
-  return [[x,0],[0,y],[-x,0],[0,-y]];
-}
-let scene=0, elapsed=0, last=0, running=window.self===window.top && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const buttons=scenes.map((s,i)=>{
-  const button=document.createElement('button');
-  button.textContent=s.title;
-  button.onclick=()=>select(i);
-  document.querySelector('#scenes').append(button);
-  return button;
-});
-function select(i) {
-  scene=i; elapsed=0;
-  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-  heading.textContent=scenes[i].title; detail.textContent=scenes[i].text;
-  canvas.setAttribute('aria-label',scenes[i].title+' animated diagram. '+scenes[i].text);
-  draw();
-}
-function draw() {
-  const points=positions(scene,elapsed);
-  const pixel=([x,y])=>[450+150*x,215-150*y];
-  const line=(p,q)=>{ctx.beginPath();ctx.moveTo(...pixel(p));ctx.lineTo(...pixel(q));ctx.stroke()};
-  ctx.clearRect(0,0,900,450);
-  ctx.lineWidth=1; ctx.strokeStyle='#4d6680';
-  if(scene===1) {
-    ctx.beginPath();
-    figure.filter((_,i)=>i%8===0).forEach((p,i)=>i?ctx.lineTo(...pixel(p[0])):ctx.moveTo(...pixel(p[0])));
-    ctx.closePath();ctx.stroke();
-  } else if(scene!==3) {
-    ctx.beginPath();ctx.arc(450,215,150,0,2*Math.PI);ctx.stroke();
-  }
-  if(scene>=2) points.forEach((p,i)=>points.slice(i+1).forEach(q=>line(p,q)));
-  line([-.04,0],[.04,0]);line([0,-.04],[0,.04]);
-  points.forEach((p,i)=>{
-    ctx.beginPath();ctx.fillStyle=colors[i];ctx.arc(...pixel(p),11,0,2*Math.PI);ctx.fill();
-  });
-  const total=points.reduce((sum,[x,y])=>sum+x*x+y*y,0);
-  spread.textContent='Overall spread in these units = '+total.toFixed(3)+(scene===3?'  •  Imagined motion':'');
-}
-function tick(now) {
-  if(running && last) { elapsed+=Math.min(.05,(now-last)/1000); draw(); }
-  last=now;requestAnimationFrame(tick);
-}
-play.textContent=running?'Pause':'Play';
-play.onclick=()=>{running=!running;play.textContent=running?'Pause':'Play';};
-document.querySelector('#next').onclick=()=>select((scene+1)%scenes.length);
-select(0);
-requestAnimationFrame(tick);
-</script>
+<title>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
+<link rel="canonical" href="https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html">
+<meta name="description" content="After 56 years, researchers at UIUC/NCSA working with AI agents release a proposed proof of Saari’s conjecture for four planar Newtonian bodies across all positive masses, backed by 144 symbolic/ball verifiers, 8,656 lines of Lean 4, and SymLean in-kernel certificates.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NCSA · University of Illinois Urbana-Champaign">
+<meta property="og:url" content="https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html">
+<meta property="og:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
+<meta property="og:description" content="Continuing candidate four-body orbits into complex collision boundaries rules out shape-shifting branches, collapsing constant-spread planar motion to rigid rotation across positive masses (144 symbolic/Arb verifiers, 8,656 lines of Lean 4, and SymLean in-kernel certificates).">
+<meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
+<meta name="twitter:description" content="Continuing candidate four-body orbits into complex collision boundaries rules out shape-shifting branches, collapsing constant-spread planar motion to rigid rotation across positive masses (144 symbolic/Arb verifiers, 8,656 lines of Lean 4, and SymLean in-kernel certificates).">
+<meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
+<meta http-equiv="refresh" content="0; url=https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html">
+<script>location.replace('https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html' + location.search + location.hash);</script>
+</head>
+<body style="font-family:sans-serif;padding:2rem;">
+<p>Redirecting to <a href="https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html">https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html</a>…</p>
+</body>
 </html>
